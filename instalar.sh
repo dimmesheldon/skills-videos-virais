@@ -2,18 +2,45 @@
 # Instala as skills de vídeo viral no Claude Code (Mac/Linux).
 #   ./instalar.sh                 -> todas as skills para TODOS os projetos (~/.claude/skills)
 #   ./instalar.sh /caminho/proj   -> só para um projeto (/caminho/proj/.claude/skills)
-# As skills são instaladas como atalhos (symlinks) para esta pasta: um "git pull" aqui atualiza tudo.
+# As skills são instaladas como atalhos (symlinks). As de terceiros são baixadas da fonte original
+# (lista em skills-lock.json) para ./terceiros/. Rode de novo para atualizar tudo.
 set -e
 REPO="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:+$1/.claude/skills}"; DEST="${DEST:-$HOME/.claude/skills}"
 mkdir -p "$DEST"
 
-echo "==> Skills em $DEST"
-for s in "$REPO"/skills/*/; do
-  n=$(basename "$s"); alvo="$DEST/$n"
+liga() { # liga <pasta-da-skill> <nome>
+  local alvo="$DEST/$2"
   if [ -L "$alvo" ]; then rm "$alvo"
-  elif [ -e "$alvo" ]; then mv "$alvo" "$alvo.backup-$(date +%Y%m%d%H%M%S)"; echo "   (já existia $n: guardei um backup)"; fi
-  ln -s "${s%/}" "$alvo"; echo "   ✓ $n"
+  elif [ -e "$alvo" ]; then mv "$alvo" "$alvo.backup-$(date +%Y%m%d%H%M%S)"; echo "   (já existia $2: guardei um backup)"; fi
+  ln -s "$1" "$alvo"
+}
+
+echo "==> Baixando skills de terceiros da fonte original (lista em skills-lock.json)"
+TERC="$REPO/terceiros"; mkdir -p "$TERC"
+BAIXADAS=""
+for src in $(python3 -c "import json;print(' '.join(sorted({v['source'] for v in json.load(open('$REPO/skills-lock.json'))['skills'].values()})))"); do
+  pasta="$TERC/${src//\//__}"
+  if [ -d "$pasta/.git" ]; then git -C "$pasta" pull -q --ff-only && echo "   ↻ $src atualizado" || echo "   ! não consegui atualizar $src (usando o que já tinha)"
+  elif git clone -q --depth 1 "https://github.com/$src.git" "$pasta" 2>/dev/null; then echo "   ↓ $src baixado"
+  else echo "   ! sem acesso a github.com/$src: vou usar a cópia incluída neste repositório"; fi
+done
+
+echo "==> Skills em $DEST"
+# skills de terceiros: prefere a versão baixada da fonte; se não houver, usa a cópia em skills/
+while IFS='|' read -r n src path; do
+  baixada="$TERC/${src//\//__}/$(dirname "$path")"
+  if [ -f "$baixada/SKILL.md" ]; then liga "$baixada" "$n"; echo "   ✓ $n  (fonte: github.com/$src)"
+  elif [ -d "$REPO/skills/$n" ]; then liga "$REPO/skills/$n" "$n"; echo "   ✓ $n  (cópia local)"
+  else echo "   ✗ $n não encontrada"; fi
+  BAIXADAS="$BAIXADAS $n "
+done < <(python3 -c "
+import json
+for n,v in sorted(json.load(open('$REPO/skills-lock.json'))['skills'].items()): print(f\"{n}|{v['source']}|{v['skillPath']}\")")
+# skills próprias
+for s in "$REPO"/skills/*/; do
+  n=$(basename "$s"); case "$BAIXADAS" in *" $n "*) continue;; esac
+  liga "${s%/}" "$n"; echo "   ✓ $n"
 done
 
 echo "==> Configuração (.env)"

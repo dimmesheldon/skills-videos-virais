@@ -10,12 +10,13 @@ cd skills-videos-virais
 # ou: ./instalar.sh ~/meu-projeto   (só para um projeto)
 ```
 O instalador:
-- liga as skills em `~/.claude/skills`;
+- **baixa as skills de terceiros direto da fonte original** (lista em `skills-lock.json`, hoje o [HyperFrames](https://github.com/heygen-com/hyperframes)), na versão mais nova. Se não houver internet, usa a cópia incluída aqui;
+- liga todas as skills em `~/.claude/skills`;
 - cria `~/.config/skills-videos/.env` para as suas chaves;
 - instala a voz gratuita (Thalita);
 - confere se `ffmpeg`, `python3` e o Node 22+ estão instalados.
 
-Para atualizar: `git pull` nesta pasta.
+Para atualizar tudo: `git pull && ./instalar.sh` (as skills de terceiros também são atualizadas da fonte).
 
 **Chaves** (opcionais): edite `~/.config/skills-videos/.env`. Também dá para pôr um `.env` na pasta do projeto.
 ```

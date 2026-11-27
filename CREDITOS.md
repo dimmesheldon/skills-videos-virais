@@ -15,7 +15,7 @@ Este repositório redistribui, **sem modificações**, as skills abaixo, criadas
 | `slideshow` | HeyGen ([heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)) | https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow |
 | `style-sampling` | HeyGen ([heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)) | https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling |
 
-Instalar ou atualizar direto da fonte (em vez da cópia daqui):
+O `./instalar.sh` já baixa essas skills da fonte original. Também dá para instalar manualmente:
 ```bash
 npx skills add heygen-com/hyperframes
 ```
