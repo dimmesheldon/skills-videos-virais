@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f3d1c; }
+    #b2-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #b2-shade { position: absolute; inset: 0; background: rgba(5,25,10,.45); }
+    #b2-head { position: absolute; left: 120px; width: 840px; top: 300px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #b2-num { width: 128px; height: 128px; border-radius: 50%; background: #f26b1d; color: #fff; font-family: "Archivo Black", sans-serif;
+      font-size: 70px; line-height: 128px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); flex: none; }
+    #b2-title { font-family: "Archivo Black", sans-serif; font-size: 88px; color: #fff; text-transform: uppercase; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    #b2-title i { display: block; height: 12px; background: #8bd400; border-radius: 6px; margin-top: 10px; transform-origin: 0 50%; }
+    #b2-label { position: absolute; left: 144px; top: 492px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; color: #fff;
+      background: rgba(15,61,28,.92); padding: 8px 18px; border-radius: 10px; z-index: 3; }
+    #b2-frame { position: absolute; left: 120px; top: 520px; width: 840px; height: 640px; border-radius: 26px; overflow: hidden; border: 6px solid #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55); transform-origin: 50% 0%; }
+    #b2-vid { position: absolute; left: 0; top: -360px; width: 100%; height: 1330px; object-fit: cover; }
+    #b2-card { position: absolute; left: 120px; width: 840px; top: 500px; background: #fff; border-radius: 26px; padding: 30px 34px 26px; box-shadow: 0 30px 90px rgba(0,0,0,.6); z-index: 4; }
+    #b2-card .meta { display: flex; align-items: center; gap: 14px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #4a4a4a; }
+    #b2-card .pill { background: #0f3d1c; color: #fff; font-weight: 800; padding: 4px 16px; border-radius: 999px; letter-spacing: 1px; }
+    #b2-card h2 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px; line-height: 1.1; color: #14181a; margin: 18px 0 24px; letter-spacing: -0.5px; }
+    #b2-card h2 b { color: #c4500f; }
+    #b2-card .src { margin-top: 10px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; color: #555; }
+    .b2-eq { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 8px; }
+    .b2-eq .chip { font-family: "Archivo Black", sans-serif; font-size: 34px; text-transform: uppercase; padding: 10px 18px 6px; border-radius: 14px; background: #fde3d2; color: #7a2f06; }
+    .b2-eq .chip.strong { background: #0f3d1c; color: #8bd400; }
+    .b2-eq .op { font-family: "Archivo Black", sans-serif; font-size: 42px; color: #14181a; }
+    .b2-rows .row { position: relative; display: flex; align-items: center; gap: 16px; margin-bottom: 14px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; color: #14181a; width: fit-content; }
+    .b2-rows .row.strike span { color: #8a1d0c; }
+    .b2-rows .row i { position: absolute; left: 44px; right: -6px; top: 50%; height: 5px; margin-top: -2px; background: #d9381e; transform-origin: 0 50%; border-radius: 3px; }
+  </style>
+  <div id="root" data-composition-id="b2" data-width="1080" data-height="1920">
+    <video id="b2-bg" class="clip" src="assets/video/ferro_blur.mp4" muted playsinline data-start="0" data-duration="8.75" data-track-index="0"></video>
+    <div id="b2-shade"></div>
+    <div id="b2-head" class="clip" data-start="0" data-duration="8.75" data-track-index="1">
+      <div id="b2-num">#2</div>
+      <div id="b2-title"><span data-var-text="b2-title">Ferro</span><i id="b2-ul"></i></div>
+    </div>
+    <div id="b2-frame">
+      <video id="b2-vid" class="clip" src="assets/video/ferro.mp4" muted playsinline data-start="0" data-duration="8.75" data-track-index="2"></video>
+    </div>
+    <div id="b2-label" class="clip" data-start="0.3" data-duration="1.20" data-track-index="3">vitamina C + ferro</div>
+    <div id="b2-card" class="clip" data-start="1.5" data-duration="7.25" data-track-index="4">
+      <div class="meta"><span class="pill">NUTRIÇÃO</span><span>Curiosidade</span></div>
+      <h2 data-var-text="b2-headline">Vitamina C <b>aumenta a absorção</b> do ferro dos vegetais, como o do feijão</h2>
+      <div class="b2-eq"><span id="b2-e1" class="chip">Laranja</span><span id="b2-p1" class="op">+</span><span id="b2-e2" class="chip">Feijão</span><span id="b2-p2" class="op">=</span><span id="b2-e3" class="chip strong">Mais ferro</span></div>
+      <div class="src">Fonte: OMS · Ministério da Saúde</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b2-num", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.05);
+    tl.fromTo("#b2-title", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.9);
+    tl.fromTo("#b2-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 1.15);
+    tl.fromTo("#b2-label", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0.3);
+    tl.fromTo("#b2-frame", { y: 260, scale: 0.85, opacity: 0, rotation: 3 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#b2-vid", { scale: 1.0 }, { scale: 1.12, duration: 8.75, ease: "none" }, 0);
+    tl.to("#b2-frame", { y: 160, scale: 0.8, opacity: 0, duration: 0.45, ease: "power2.in" }, 1.45);
+    tl.fromTo("#b2-card", { y: 380, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, 1.5);
+    tl.fromTo("#b2-e1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.89);
+    tl.fromTo(["#b2-p1", "#b2-e2"], { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)", stagger: 0.08 }, 6.63);
+    tl.fromTo(["#b2-p2", "#b2-e3"], { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.1 }, 8.02);
+    window.__timelines["b2"] = tl;
+  </script>
+</template>

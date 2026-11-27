@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f3d1c; }
+    #b1-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #b1-shade { position: absolute; inset: 0; background: rgba(5,25,10,.45); }
+    #b1-head { position: absolute; left: 120px; width: 840px; top: 300px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #b1-num { width: 128px; height: 128px; border-radius: 50%; background: #f26b1d; color: #fff; font-family: "Archivo Black", sans-serif;
+      font-size: 70px; line-height: 128px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); flex: none; }
+    #b1-title { font-family: "Archivo Black", sans-serif; font-size: 88px; color: #fff; text-transform: uppercase; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    #b1-title i { display: block; height: 12px; background: #8bd400; border-radius: 6px; margin-top: 10px; transform-origin: 0 50%; }
+    #b1-label { position: absolute; left: 144px; top: 492px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; color: #fff;
+      background: rgba(15,61,28,.92); padding: 8px 18px; border-radius: 10px; z-index: 3; }
+    #b1-frame { position: absolute; left: 120px; top: 520px; width: 840px; height: 640px; border-radius: 26px; overflow: hidden; border: 6px solid #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55); transform-origin: 50% 0%; }
+    #b1-vid { position: absolute; left: 0; top: -360px; width: 100%; height: 1330px; object-fit: cover; }
+    #b1-card { position: absolute; left: 120px; width: 840px; top: 500px; background: #fff; border-radius: 26px; padding: 30px 34px 26px; box-shadow: 0 30px 90px rgba(0,0,0,.6); z-index: 4; }
+    #b1-card .meta { display: flex; align-items: center; gap: 14px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #4a4a4a; }
+    #b1-card .pill { background: #0f3d1c; color: #fff; font-weight: 800; padding: 4px 16px; border-radius: 999px; letter-spacing: 1px; }
+    #b1-card h2 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px; line-height: 1.1; color: #14181a; margin: 18px 0 24px; letter-spacing: -0.5px; }
+    #b1-card h2 b { color: #c4500f; }
+    .b1-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; color: #333; }
+    .b1-row span.k { width: 170px; flex: none; }
+    .b1-track { width: 420px; flex: none; }
+    .b1-bar { height: 40px; border-radius: 8px; transform-origin: 0 50%; flex: none; }
+    #b1-bar1 { width: 100%; background: #f26b1d; }
+    #b1-bar2 { width: 75%; background: #9aa39a; }
+    .b1-row span.v { width: 150px; flex: none; text-align: right; font-family: "Archivo Black", sans-serif; font-size: 34px; color: #14181a; }
+    #b1-card .src { margin-top: 6px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; color: #555; }
+  </style>
+  <div id="root" data-composition-id="b1" data-width="1080" data-height="1920">
+    <video id="b1-bg" class="clip" src="assets/video/espreme_blur.mp4" muted playsinline data-start="0" data-duration="6.5" data-track-index="0"></video>
+    <div id="b1-shade"></div>
+    <div id="b1-head" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+      <div id="b1-num">#1</div>
+      <div id="b1-title"><span data-var-text="b1-title">Imunidade</span><i id="b1-ul"></i></div>
+    </div>
+    <div id="b1-frame">
+      <video id="b1-vid" class="clip" src="assets/video/espreme_slow.mp4" muted playsinline data-start="0" data-duration="6.5" data-track-index="2"></video>
+    </div>
+    <div id="b1-label" class="clip" data-start="0.3" data-duration="1.75" data-track-index="3">espremido na hora</div>
+    <div id="b1-card" class="clip" data-start="2.05" data-duration="4.45" data-track-index="4">
+      <div class="meta"><span class="pill">SAÚDE</span><span>Curiosidade</span></div>
+      <h2 data-var-text="b1-headline">1 copo de suco de laranja tem <b>mais vitamina C</b> do que um adulto precisa no dia</h2>
+      <div class="b1-row"><span class="k">1 copo</span><div class="b1-track"><div id="b1-bar1" class="b1-bar"></div></div><span class="v">120 mg</span></div>
+      <div class="b1-row"><span class="k">Por dia</span><div class="b1-track"><div id="b1-bar2" class="b1-bar"></div></div><span class="v">90 mg</span></div>
+      <div class="src">Fonte: USDA · Tabela TACO</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b1-num", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.05);
+    tl.fromTo("#b1-title", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.2);
+    tl.fromTo("#b1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 1.45);
+    tl.fromTo("#b1-label", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0.3);
+    tl.fromTo("#b1-frame", { y: 260, scale: 0.85, opacity: 0, rotation: 3 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#b1-vid", { scale: 1.0 }, { scale: 1.12, duration: 6.5, ease: "none" }, 0);
+    tl.to("#b1-frame", { y: 160, scale: 0.8, opacity: 0, duration: 0.45, ease: "power2.in" }, 1.95);
+    tl.fromTo("#b1-card", { y: 380, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, 2.05);
+    tl.fromTo("#b1-bar1", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 3.75);
+    tl.fromTo("#b1-bar2", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 4.9);
+    window.__timelines["b1"] = tl;
+  </script>
+</template>

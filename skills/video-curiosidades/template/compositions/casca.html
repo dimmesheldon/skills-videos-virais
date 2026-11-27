@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #casca-cam1, #casca-cam2 { position: absolute; inset: 0; }
+    #casca-v1, #casca-v2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #casca-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.3) 40%, rgba(0,0,0,0) 60%); }
+    .casca-t { position: absolute; left: 120px; width: 840px; text-align: center; font-family: "Archivo Black", sans-serif; color: #fff; text-transform: uppercase; line-height: .95; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    #casca-l1 { top: 340px; font-size: 64px; }
+    #casca-l2 { top: 430px; font-size: 104px; }
+    #casca-l2 span { display: inline-block; background: #d9381e; padding: 12px 30px 4px; border-radius: 18px; }
+    #casca-big { top: 310px; font-size: 150px; }
+    #casca-big span { display: inline-block; background: #f26b1d; padding: 16px 40px 6px; border-radius: 22px; transform-origin: 50% 60%; }
+    #casca-card { position: absolute; left: 120px; width: 840px; top: 560px; background: #fff; border-radius: 26px; padding: 30px 34px 26px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+    #casca-card .meta { display: flex; align-items: center; gap: 14px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #4a4a4a; }
+    #casca-card .pill { background: #0f3d1c; color: #fff; font-weight: 800; padding: 4px 16px; border-radius: 999px; letter-spacing: 1px; }
+    #casca-card h2 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px; line-height: 1.1; color: #14181a; margin: 18px 0 18px; letter-spacing: -0.5px; }
+    #casca-card h2 b { color: #c4500f; }
+    #casca-card .src { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; color: #555; }
+  </style>
+  <div id="root" data-composition-id="casca" data-width="1080" data-height="1920">
+    <div id="casca-cam1"><video id="casca-v1" class="clip" src="assets/video/descascando.mp4" muted playsinline data-start="0" data-duration="2.6" data-track-index="0"></video></div>
+    <div id="casca-cam2"><video id="casca-v2" class="clip" src="assets/video/casca_tiras.mp4" muted playsinline data-start="2.6" data-duration="3.8" data-track-index="0"></video></div>
+    <div id="casca-shade"></div>
+    <div id="casca-l1" class="casca-t clip" data-start="0.25" data-duration="2.35" data-track-index="1" data-var-text="casca-l1">A parte que você</div>
+    <div id="casca-l2" class="casca-t clip" data-start="1.75" data-duration="0.85" data-track-index="2"><span data-var-text="casca-l2">joga fora</span></div>
+    <div id="casca-big" class="casca-t clip" data-start="2.6" data-duration="3.8" data-track-index="3"><span id="casca-bigs" data-var-text="casca-big">A casca</span></div>
+    <div id="casca-card" class="clip" data-start="3.5" data-duration="2.9" data-track-index="4">
+      <div class="meta"><span class="pill">CURIOSIDADE</span><span>Nutrição</span></div>
+      <h2 data-var-text="casca-headline">A casca tem <b>mais antioxidantes</b> que o suco</h2>
+      <div class="src">Fonte: estudos sobre cascas de citros</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#casca-cam1", { scale: 1.0 }, { scale: 1.1, duration: 2.6, ease: "none" }, 0);
+    tl.fromTo("#casca-cam2", { scale: 1.2 }, { scale: 1.0, duration: 3.8, ease: "power2.out" }, 2.6);
+    tl.fromTo("#casca-l1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.25);
+    tl.fromTo("#casca-l2", { scale: 0.3, rotation: -10, opacity: 0 }, { scale: 1, rotation: -3, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, 1.75);
+    tl.fromTo("#casca-bigs", { scale: 2.4, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.3, ease: "power4.out" }, 2.6);
+    tl.to("#casca-bigs", { scale: 1.05, duration: 1.2, ease: "sine.inOut" }, 2.93);
+    tl.fromTo("#casca-card", { y: 380, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, 3.5);
+    window.__timelines["casca"] = tl;
+  </script>
+</template>

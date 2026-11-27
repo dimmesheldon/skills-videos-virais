@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #rec-cam1, #rec-cam2 { position: absolute; inset: 0; }
+    #rec-v1, #rec-v2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #rec-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.3) 100%); }
+    #rec-tag { position: absolute; left: 120px; width: 840px; top: 300px; text-align: center; }
+    #rec-tag span { display: inline-block; font-family: "Archivo Black", sans-serif; font-size: 64px; color: #0f3d1c; background: #8bd400; padding: 12px 30px 4px; border-radius: 16px; text-transform: uppercase; }
+    #rec-card { position: absolute; left: 120px; width: 840px; top: 430px; background: #fff; border-radius: 26px; padding: 26px 34px 14px; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
+    .rec-step { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #14181a; }
+    .rec-step b { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f26b1d; color: #fff; font-family: "Archivo Black", sans-serif; font-size: 36px; line-height: 66px; text-align: center; }
+    .rec-step em { font-style: normal; color: #c4500f; }
+  </style>
+  <div id="root" data-composition-id="receita" data-width="1080" data-height="1920">
+    <div id="rec-cam1"><video id="rec-v1" class="clip" src="assets/video/casca_panela.mp4" muted playsinline data-start="0" data-duration="3.3" data-track-index="0"></video></div>
+    <div id="rec-cam2"><video id="rec-v2" class="clip" src="assets/video/cha.mp4" muted playsinline data-start="3.3" data-duration="3.45" data-track-index="0"></video></div>
+    <div id="rec-shade"></div>
+    <div id="rec-tag" class="clip" data-start="0" data-duration="6.75" data-track-index="1"><span data-var-text="rec-tag">Chá da casca</span></div>
+    <div id="rec-card" class="clip" data-start="0.05" data-duration="6.7" data-track-index="2">
+      <div id="rec-s1" class="rec-step"><b>1</b><span>Lave bem a casca</span></div>
+      <div id="rec-s2" class="rec-step"><b>2</b><span>Ferva por <em>5 minutos</em></span></div>
+      <div id="rec-s3" class="rec-step"><b>3</b><span>Pronto: <em>chá digestivo</em></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rec-cam1", { scale: 1.0 }, { scale: 1.1, duration: 3.3, ease: "none" }, 0);
+    tl.fromTo("#rec-cam2", { scale: 1.12 }, { scale: 1.0, duration: 3.45, ease: "none" }, 3.3);
+    tl.fromTo("#rec-tag span", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 0);
+    tl.fromTo("#rec-card", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.05);
+    tl.fromTo("#rec-s1", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.1);
+    tl.fromTo("#rec-s2", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.68);
+    tl.fromTo("#rec-s3", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.47);
+    window.__timelines["receita"] = tl;
+  </script>
+</template>

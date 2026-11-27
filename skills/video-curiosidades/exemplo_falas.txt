@@ -1,0 +1,14 @@
+# Exemplo de falas (uma por linha; "|0.6" = pausa antes da próxima). Gere com:
+# python3 skills/elevenlabs/scripts/narracao.py skills/video-curiosidades/exemplo_falas.txt --out <projeto>/assets/voice
+Você toma o suco… e joga fora a parte mais poderosa da laranja. |0.1
+Já te conto qual é. |0.1
+Benefício número um: imunidade. Um copo de suco natural tem toda a vitamina C que um adulto precisa no dia. |0.4
+Número dois: ferro. A vitamina C ajuda o corpo a absorver o ferro dos alimentos. Suco de laranja com feijão é combinação de vó, e funciona. |0.5
+Número três: digestão. Tomado com o bagaço, o suco mantém as fibras que ajudam o intestino a funcionar. |0.5
+Número quatro: hidratação. A laranja é quase noventa por cento água. Perfeita pro nosso calor. |0.5
+E o número cinco é puro prazer. O cheirinho da laranja ajuda a relaxar, e o docinho natural dá energia, sem precisar de refrigerante. |0.6
+Agora, a parte que você joga fora: a casca. Ela concentra mais antioxidantes do que o próprio suco. |0.45
+Lava bem, ferve a casca por cinco minutos, e pronto: um chá cheiroso que ajuda na digestão e alivia o estufamento. |0.6
+Laranja fresquinha, todo dia, você encontra na Loja Exemplo. Rua Exemplo, 123, no Centro. |0.35
+Chama no WhatsApp, ou segue a gente no Instagram. |0.45
+Loja Exemplo. Saúde que vem da fruta.

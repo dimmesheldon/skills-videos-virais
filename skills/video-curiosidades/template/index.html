@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0f3d1c;
+        --verde: #8bd400;
+        --verde-escuro: #0f3d1c;
+        --laranja: #f26b1d;
+        --branco: #ffffff;
+        /* grade (skill alinhamento-video): eixo 540, coluna 120–960, legenda 180–900 */
+        --eixo: 540px;
+        --col-l: 120px;
+        --col-w: 840px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 50; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.24" data-width="1080" data-height="1920">
+      <!-- cenas (trilha 1) -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="tease" data-composition-id="tease" data-composition-src="compositions/tease.html" data-start="3.6" data-duration="1.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b1" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="4.9" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b2" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="11.4" data-duration="8.75" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b3" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="20.15" data-duration="6.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b4" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="26.55" data-duration="5.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b5" data-composition-id="b5" data-composition-src="compositions/b5.html" data-start="32.45" data-duration="7.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="casca" data-composition-id="casca" data-composition-src="compositions/casca.html" data-start="40.35" data-duration="6.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="receita" data-composition-id="receita" data-composition-src="compositions/receita.html" data-start="46.75" data-duration="6.75" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="53.5" data-duration="10.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fim" data-composition-id="fim" data-composition-src="compositions/fim.html" data-start="63.5" data-duration="4.74" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- legendas (trilha 2) -->
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="3.6" data-duration="49.9" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+
+      <!-- flashes nos cortes-chave (trilha 3) -->
+      <div id="flash1" class="clip flash" data-start="3.55" data-duration="0.3" data-track-index="3"></div>
+      <div id="flash2" class="clip flash" data-start="4.85" data-duration="0.3" data-track-index="3"></div>
+      <div id="flash3" class="clip flash" data-start="42.9" data-duration="0.3" data-track-index="3"></div>
+      <div id="flash4" class="clip flash" data-start="63.45" data-duration="0.3" data-track-index="3"></div>
+
+      <!-- logo de canto (superior direito, 80%) -->
+      <img id="logo" class="clip" src="assets/img/logo.png" alt="Logo da loja"
+        data-start="0" data-duration="63.5" data-track-index="5" data-layout-allow-overflow
+        style="position:absolute; left:884px; top:140px; width:140px; height:140px; border-radius:50%; opacity:.8; z-index:40; box-shadow:0 6px 20px rgba(0,0,0,.35);" />
+
+      <!-- narração: Thalita (Microsoft neural pt-BR), normalizada -15 LUFS -->
+      <audio id="vo" class="clip" src="assets/voice/vo_thalita.wav" data-start="0" data-duration="68.24" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      [["#flash1", 3.55], ["#flash2", 4.85], ["#flash3", 42.9], ["#flash4", 63.45]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0 }, { opacity: 0.85, duration: 0.05 }, t).to(s, { opacity: 0, duration: 0.22, ease: "power2.out" }, t + 0.05);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

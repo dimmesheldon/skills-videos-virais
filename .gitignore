@@ -1,0 +1,11 @@
+.env
+.venv*/
+__pycache__/
+.DS_Store
+.hyperframes/
+node_modules/
+*.mp4
+*.mov
+*.wav
+*.mp3
+renders/

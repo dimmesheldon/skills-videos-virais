@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f3d1c; }
+    #b5-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #b5-shade { position: absolute; inset: 0; background: rgba(5,25,10,.45); }
+    #b5-head { position: absolute; left: 120px; width: 840px; top: 300px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #b5-num { width: 128px; height: 128px; border-radius: 50%; background: #f26b1d; color: #fff; font-family: "Archivo Black", sans-serif;
+      font-size: 70px; line-height: 128px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); flex: none; }
+    #b5-title { font-family: "Archivo Black", sans-serif; font-size: 88px; color: #fff; text-transform: uppercase; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    #b5-title i { display: block; height: 12px; background: #8bd400; border-radius: 6px; margin-top: 10px; transform-origin: 0 50%; }
+    #b5-label { position: absolute; left: 144px; top: 492px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; color: #fff;
+      background: rgba(15,61,28,.92); padding: 8px 18px; border-radius: 10px; z-index: 3; }
+    #b5-frame { position: absolute; left: 120px; top: 520px; width: 840px; height: 640px; border-radius: 26px; overflow: hidden; border: 6px solid #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55); transform-origin: 50% 0%; }
+    #b5-vid { position: absolute; left: 0; top: -360px; width: 100%; height: 1330px; object-fit: cover; }
+    #b5-card { position: absolute; left: 120px; width: 840px; top: 500px; background: #fff; border-radius: 26px; padding: 30px 34px 26px; box-shadow: 0 30px 90px rgba(0,0,0,.6); z-index: 4; }
+    #b5-card .meta { display: flex; align-items: center; gap: 14px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #4a4a4a; }
+    #b5-card .pill { background: #0f3d1c; color: #fff; font-weight: 800; padding: 4px 16px; border-radius: 999px; letter-spacing: 1px; }
+    #b5-card h2 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px; line-height: 1.1; color: #14181a; margin: 18px 0 24px; letter-spacing: -0.5px; }
+    #b5-card h2 b { color: #c4500f; }
+    #b5-card .src { margin-top: 10px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; color: #555; }
+    .b5-eq { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 8px; }
+    .b5-eq .chip { font-family: "Archivo Black", sans-serif; font-size: 34px; text-transform: uppercase; padding: 10px 18px 6px; border-radius: 14px; background: #fde3d2; color: #7a2f06; }
+    .b5-eq .chip.strong { background: #0f3d1c; color: #8bd400; }
+    .b5-eq .op { font-family: "Archivo Black", sans-serif; font-size: 42px; color: #14181a; }
+    .b5-rows .row { position: relative; display: flex; align-items: center; gap: 16px; margin-bottom: 14px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; color: #14181a; width: fit-content; }
+    .b5-rows .row.strike span { color: #8a1d0c; }
+    .b5-rows .row i { position: absolute; left: 44px; right: -6px; top: 50%; height: 5px; margin-top: -2px; background: #d9381e; transform-origin: 0 50%; border-radius: 3px; }
+  </style>
+  <div id="root" data-composition-id="b5" data-width="1080" data-height="1920">
+    <video id="b5-bg" class="clip" src="assets/video/copo_mao_blur.mp4" muted playsinline data-start="0" data-duration="7.9" data-track-index="0"></video>
+    <div id="b5-shade"></div>
+    <div id="b5-head" class="clip" data-start="0" data-duration="7.9" data-track-index="1">
+      <div id="b5-num">#5</div>
+      <div id="b5-title"><span data-var-text="b5-title">Prazer</span><i id="b5-ul"></i></div>
+    </div>
+    <div id="b5-frame">
+      <video id="b5-vid" class="clip" src="assets/video/copo_mao.mp4" muted playsinline data-start="0" data-duration="7.9" data-track-index="2"></video>
+    </div>
+    <div id="b5-label" class="clip" data-start="0.3" data-duration="1.85" data-track-index="3">suco natural</div>
+    <div id="b5-card" class="clip" data-start="2.15" data-duration="5.75" data-track-index="4">
+      <div class="meta"><span class="pill">BEM-ESTAR</span><span>Curiosidade</span></div>
+      <h2 data-var-text="b5-headline">Aroma de laranja <b>ajuda a relaxar</b> e o açúcar natural dá energia</h2>
+      <div class="b5-rows"><div id="b5-r0" class="row"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="12" fill="#8bd400"/><path d="M6.5 12.5l3.6 3.6 7.4-8" stroke="#0f3d1c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aroma que relaxa</span></div><div id="b5-r1" class="row"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="12" fill="#8bd400"/><path d="M6.5 12.5l3.6 3.6 7.4-8" stroke="#0f3d1c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Energia natural</span></div><div id="b5-r2" class="row strike"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="12" fill="#d9381e"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Refrigerante</span><i id="b5-st"></i></div></div>
+      <div class="src">Fonte: estudos de aromaterapia com óleo de laranja</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b5-num", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.6);
+    tl.fromTo("#b5-title", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.41);
+    tl.fromTo("#b5-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 1.66);
+    tl.fromTo("#b5-label", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0.3);
+    tl.fromTo("#b5-frame", { y: 260, scale: 0.85, opacity: 0, rotation: 3 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#b5-vid", { scale: 1.0 }, { scale: 1.12, duration: 7.9, ease: "none" }, 0);
+    tl.to("#b5-frame", { y: 160, scale: 0.8, opacity: 0, duration: 0.45, ease: "power2.in" }, 2.10);
+    tl.fromTo("#b5-card", { y: 380, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, 2.15);
+    tl.fromTo("#b5-r0", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.81);
+    tl.fromTo("#b5-r1", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 5.61);
+    tl.fromTo("#b5-r2", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 7.14);
+    tl.fromTo("#b5-st", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 7.39);
+    window.__timelines["b5"] = tl;
+  </script>
+</template>

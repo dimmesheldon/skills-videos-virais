@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f3d1c; }
+    #b4-cam { position: absolute; inset: 0; }
+    #b4-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #b4-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.35) 100%); }
+    #b4-head { position: absolute; left: 120px; width: 840px; top: 300px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #b4-num { width: 128px; height: 128px; border-radius: 50%; background: #f26b1d; color: #fff; font-family: "Archivo Black", sans-serif;
+      font-size: 70px; line-height: 128px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); flex: none; }
+    #b4-title { font-family: "Archivo Black", sans-serif; font-size: 80px; color: #fff; text-transform: uppercase; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    #b4-title i { display: block; height: 12px; background: #8bd400; border-radius: 6px; margin-top: 10px; transform-origin: 0 50%; }
+    #b4-stat { position: absolute; left: 120px; width: 840px; top: 520px; text-align: center; }
+    #b4-pct { font-family: "Archivo Black", sans-serif; font-size: 260px; line-height: 1; color: #fff; text-shadow: 0 12px 40px rgba(0,0,0,.55); }
+    #b4-pct small { font-size: 150px; color: #8bd400; }
+    #b4-sub { display: inline-block; margin-top: 12px; font-family: "Archivo Black", sans-serif; font-size: 56px; color: #0f3d1c; background: #8bd400;
+      padding: 10px 28px 4px; border-radius: 14px; text-transform: uppercase; }
+    #b4-src { position: absolute; left: 120px; width: 840px; top: 948px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #fff; }
+    #b4-src span { background: rgba(10,30,15,.82); padding: 6px 16px; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="b4" data-width="1080" data-height="1920">
+    <div id="b4-cam">
+      <video id="b4-vid" class="clip" src="assets/video/copo_escuro.mp4" muted playsinline data-start="0" data-duration="5.9" data-track-index="0"></video>
+    </div>
+    <div id="b4-shade"></div>
+    <div id="b4-head" class="clip" data-start="0" data-duration="5.9" data-track-index="1">
+      <div id="b4-num">#4</div>
+      <div id="b4-title"><span data-var-text="b4-title">Hidratação</span><i id="b4-ul"></i></div>
+    </div>
+    <div id="b4-stat" class="clip" data-start="3.1" data-duration="2.8" data-track-index="2">
+      <div id="b4-pct"><span id="b4-n">0</span><small>%</small></div>
+      <div id="b4-sub" data-var-text="b4-sub">de água</div>
+    </div>
+    <div id="b4-src" class="clip" data-start="3.75" data-duration="2.15" data-track-index="3"><span>Fonte: Tabela TACO (Unicamp)</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b4-cam", { scale: 1.12 }, { scale: 1.0, duration: 5.9, ease: "none" }, 0);
+    tl.fromTo("#b4-num", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.1);
+    tl.fromTo("#b4-title", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.9);
+    tl.fromTo("#b4-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 1.15);
+    tl.fromTo("#b4-pct", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 3.1);
+    const counter = { v: 0 };
+    tl.fromTo(counter, { v: 0 }, { v: 88, duration: 0.7, ease: "power2.out", onUpdate: () => { document.querySelector("#b4-n").textContent = Math.round(counter.v); } }, 3.15);
+    tl.fromTo("#b4-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.55);
+    tl.fromTo("#b4-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.75);
+    window.__timelines["b4"] = tl;
+  </script>
+</template>
