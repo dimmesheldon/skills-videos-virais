@@ -35,3 +35,28 @@ Licença completa: [`LICENSE-HYPERFRAMES`](LICENSE-HYPERFRAMES). Versões copiad
 
 ## Skills próprias (MIT, por Dimme Sheldon)
 `roteiro-viral`, `video-curiosidades`, `alinhamento-video`, `elevenlabs`, `openai`, `video-viral`.
+
+## Outras skills de terceiros (baixadas da fonte pelo instalador, não copiadas aqui)
+Estas skills **não** são redistribuídas neste repositório: o `./instalar.sh` baixa cada uma direto do repositório do autor. Todo o crédito é deles.
+
+| Skills | Autor | Repositório | Licença |
+|---|---|---|---|
+| `ig-reel`, `ig-viral`, `ig-audit`, `ig-caption`, `ig-repurpose`, `ig-plan`, `ig-dm`, `ig-human` | Jake Schincariol | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
+| `remotion-best-practices`, `remotion-create`, `remotion-render`, `remotion-captions` | Remotion | https://github.com/remotion-dev/skills | ver repositório (Remotion tem licença própria para empresas) |
+| `grill-me`, `to-spec`, `tdd`, `diagnosing-bugs`, `handoff`, `teach`, `writing-for-agents` | Matt Pocock | https://github.com/mattpocock/skills | MIT |
+| `ponytail`, `ponytail-review` | Dietrich Gebert | https://github.com/DietrichGebert/ponytail | MIT |
+| `impeccable` | Paul Bakaus | https://github.com/pbakaus/impeccable | Apache-2.0 |
+| `hallmark` | Hassan El Mghari / Together AI | https://github.com/nutlope/hallmark | MIT |
+| `graphify` | Safi Shamsi | https://github.com/safishamsi/graphify | Apache-2.0 / MIT |
+| `context7-mcp`, `find-docs` + servidor MCP Context7 | Upstash | https://github.com/upstash/context7 | MIT |
+| `agent-reach` | Panniantong | https://github.com/Panniantong/Agent-Reach | MIT |
+| `egm-lite`, `egm-brainstorm`, `egm-draft`, `egm-review` | Google | https://github.com/google/elephant-goldfish-model | Apache-2.0 |
+| `unslop` | theclaymethod | https://github.com/theclaymethod/unslop | MIT |
+| `cloudflare`, `wrangler` | Cloudflare | https://github.com/cloudflare/skills | Apache-2.0 |
+
+## Ferramentas extras
+| Ferramenta | Para quê | Onde |
+|---|---|---|
+| yt-dlp | Baixar vídeos de referência | https://github.com/yt-dlp/yt-dlp |
+| whisper.cpp | Transcrição local gratuita | https://github.com/ggerganov/whisper.cpp |
+| Remotion | Vídeo em React | https://www.remotion.dev |

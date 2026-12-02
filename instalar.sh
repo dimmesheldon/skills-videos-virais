@@ -58,9 +58,19 @@ ok() { command -v "$1" >/dev/null 2>&1 && echo "   ✓ $1" || echo "   ✗ $1 n�
 ok ffmpeg "brew install ffmpeg"
 ok ffprobe "vem junto com o ffmpeg"
 ok python3 "brew install python"
+ok yt-dlp "brew install yt-dlp   (baixar vídeos de referência)"
+ok whisper-cli "brew install whisper-cpp   (transcrição grátis; modelo: ~/.cache/whisper/ggml-small.bin)"
+if [ ! -f "$HOME/.cache/whisper/ggml-small.bin" ] && command -v whisper-cli >/dev/null 2>&1; then
+  mkdir -p "$HOME/.cache/whisper" && curl -fsSL -o "$HOME/.cache/whisper/ggml-small.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin && echo "   ✓ modelo do Whisper baixado"
+fi
+
+echo "==> Context7 (documentação atualizada de bibliotecas, MCP)"
+if command -v claude >/dev/null 2>&1; then
+  claude mcp list 2>/dev/null | grep -q '^context7' && echo "   context7 já conectado" || { claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp >/dev/null && echo "   ✓ context7 conectado"; }
+else echo "   ! Claude Code não encontrado: depois rode  claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp"; fi
 if command -v node >/dev/null 2>&1; then
   v=$(node -v | sed 's/v//;s/\..*//'); [ "$v" -ge 22 ] && echo "   ✓ node $(node -v)" || echo "   ✗ node $(node -v): o HyperFrames precisa de Node 22+ (nvm install 22)"
 else echo "   ✗ node não encontrado: instale o Node 22+ (https://nodejs.org ou nvm)"; fi
 
 echo
-echo "Pronto! Abra o Claude Code e peça, por exemplo: \"/roteiro-viral para uma padaria\" ou \"vídeo no estilo curiosidades sobre o abacate\"."
+echo "Pronto! Abra o Claude Code e peça, por exemplo: \"/roteiro-viral para uma padaria\" ou \"/ig-reel sobre meu produto\". Lista de todas as skills: CATALOGO.md"

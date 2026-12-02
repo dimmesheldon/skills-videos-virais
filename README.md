@@ -2,7 +2,15 @@
 
 Skills em português para criar **vídeos verticais (Reels, TikTok, Shorts) e criativos de tráfego pago** com o [Claude Code](https://claude.com/claude-code): roteiro, narração, montagem, legendas e checagem de alinhamento.
 
-## Instalação (Mac/Linux)
+## Instalação em 1 comando (Mac/Linux)
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/dimmesheldon/skills-videos-virais/main/instalar-rapido.sh)
+```
+Precisa de git, python3 e Node 22+. Rode o mesmo comando de novo para atualizar tudo.
+
+**Lista completa de skills e para que serve cada uma: [CATALOGO.md](CATALOGO.md)** (vídeo, Instagram, design, programação, documentação).
+
+## Instalação manual
 ```bash
 git clone https://github.com/dimmesheldon/skills-videos-virais.git
 cd skills-videos-virais
@@ -10,11 +18,12 @@ cd skills-videos-virais
 # ou: ./instalar.sh ~/meu-projeto   (só para um projeto)
 ```
 O instalador:
-- **baixa as skills de terceiros direto da fonte original** (lista em `skills-lock.json`, hoje o [HyperFrames](https://github.com/heygen-com/hyperframes)), na versão mais nova. Se não houver internet, usa a cópia incluída aqui;
+- **baixa as skills de terceiros direto da fonte original** (lista em `skills-lock.json`: HyperFrames, Remotion, Instagram Agent, Matt Pocock, Impeccable, Hallmark, Ponytail, Context7 e outras; veja [CREDITOS.md](CREDITOS.md)), na versão mais nova. Se não houver internet, usa a cópia incluída aqui;
 - liga todas as skills em `~/.claude/skills`;
 - cria `~/.config/skills-videos/.env` para as suas chaves;
 - instala a voz gratuita (Thalita);
-- confere se `ffmpeg`, `python3` e o Node 22+ estão instalados.
+- conecta o MCP **Context7** (documentação atualizada);
+- confere `ffmpeg`, `yt-dlp`, `whisper-cli`, `python3` e Node 22+, e baixa o modelo do Whisper.
 
 Para atualizar tudo: `git pull && ./instalar.sh` (as skills de terceiros também são atualizadas da fonte).
 
